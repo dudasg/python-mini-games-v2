@@ -59,7 +59,7 @@ while running:
 
             # Desenha o destaque no card selecionado
             rect = option_rects[selected]
-            h_surf = pygame.Surface((rect.with, rect.height), pygame.SRCALPHA)
+            h_surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
             h_surf.fill((255, 255, 255, 60))
             screen.blit(h_surf, (rect.x, rect.y))
             pygame.draw.rect(screen, (255, 215, 0), rect, 3, border_radius=4)
@@ -71,14 +71,14 @@ while running:
                 if event.type == pygame.MOUSEMOTION:
                         for i, rect in enumerate(option_rects):
                             if rect.collidepoint(event.pos):
-                                selected = if
+                                selected = i
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
                         for i, rect in enumerate(option_rects):
                             if rect.collidepoint(event.pos):
-                        selected = i
-                        state = options[selected]
+                               selected = i
+                               state = options[selected]
 
                 if event.type == pygame.KEYDOWN:
                     if event.Key == pygame.K_LEFT:
